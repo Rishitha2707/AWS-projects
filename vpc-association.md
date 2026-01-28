@@ -242,6 +242,9 @@ Create 2 public instances in public subnets
 
 <img width="1649" height="328" alt="Screenshot 2026-01-28 122114" src="https://github.com/user-attachments/assets/222f0038-20e5-4b4d-ae92-bc5549ac1ac1" />
 
+
+<img width="1029" height="595" alt="Screenshot 2026-01-28 123216" src="https://github.com/user-attachments/assets/c7568d81-06ee-49ff-84a7-ec9e8363c3de" />
+
 Instances in Admin and Edge subnets:
 
 * Successfully accessed the internet
