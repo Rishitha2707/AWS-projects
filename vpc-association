@@ -101,6 +101,20 @@ The subnet design follows **VLSM (Variable Length Subnet Masking)** principles:
 * Correct network boundary alignment
 * Capacity matches workload demand
 
+<img width="1571" height="518" alt="Image" src="https://github.com/user-attachments/assets/cb84c3ef-2376-4ed1-bf56-e5c15b58090e" />
+
+<img width="1457" height="519" alt="Image" src="https://github.com/user-attachments/assets/075b2bf1-5af9-4573-8b2b-16822b2f09c5" />
+
+<img width="1545" height="507" alt="Image" src="https://github.com/user-attachments/assets/7c9e2d61-f6d5-459e-9a3e-313cebb93984" />
+
+<img width="1539" height="521" alt="Image" src="https://github.com/user-attachments/assets/f4601ea6-5e32-443e-9389-ff01f12465dd" />
+
+<img width="1564" height="521" alt="Image" src="https://github.com/user-attachments/assets/ee5d5f2a-9cb8-423a-a4f3-d3c4bb41d1ac" />
+
+<img width="1423" height="517" alt="Image" src="https://github.com/user-attachments/assets/445e373b-a192-488f-999d-4963245aeaad" />
+
+<img width="1919" height="902" alt="Image" src="https://github.com/user-attachments/assets/180ddc1a-7e91-40f2-b75c-43a9720d73ea" />
+
 ---
 
 ## 5. Task 3 – Internet Gateway Implementation
