@@ -128,6 +128,13 @@ Provide controlled internet access to selected public-facing subnets.
 * Created one Internet Gateway (IGW)
 * Attached IGW to the VPC
 
+<img width="1919" height="660" alt="Screenshot 2026-01-28 115848" src="https://github.com/user-attachments/assets/064a5d52-acfb-47cf-a5a7-4e7c0dbfe3a2" />
+
+<img width="1919" height="469" alt="Screenshot 2026-01-28 115910" src="https://github.com/user-attachments/assets/8a557b2f-af79-40ac-8d72-149f668f009c" />
+
+<img width="1619" height="503" alt="Screenshot 2026-01-28 115933" src="https://github.com/user-attachments/assets/1b1b46d1-7896-42f3-a42d-c105c0134a2b" />
+
+
 ### Purpose
 
 The Internet Gateway provides:
@@ -157,6 +164,18 @@ Separate routing domains were created to isolate public and private workloads.
 * Private subnets remain isolated from the public internet
 * Internal traffic is handled using the default local VPC route
 
+<img width="1919" height="767" alt="Screenshot 2026-01-28 120255" src="https://github.com/user-attachments/assets/a9cf2c28-ff88-4f51-ad6d-40ee876315b4" />
+
+<img width="1919" height="566" alt="Screenshot 2026-01-28 120508" src="https://github.com/user-attachments/assets/5b5deb7c-1748-4884-aa53-8e673f8dbf34" />
+
+<img width="1614" height="600" alt="Screenshot 2026-01-28 120524" src="https://github.com/user-attachments/assets/f9011330-d2c5-4ed9-99b1-fdb7a20e8c61" />
+
+
+<img width="1916" height="733" alt="Screenshot 2026-01-28 120413" src="https://github.com/user-attachments/assets/d70e75ae-0d60-4df3-90ab-4b77775cb907" />
+
+<img width="1919" height="459" alt="Screenshot 2026-01-28 120552" src="https://github.com/user-attachments/assets/7c593fec-4ea3-478c-a442-dcbbf1287fd4" />
+
+
 ---
 
 ## 7. Task 5 – Route Table Association
@@ -177,6 +196,11 @@ Separate routing domains were created to isolate public and private workloads.
 * Main route table was not used
 * All subnet associations were explicitly configured
 * Prevents accidental exposure of private workloads
+
+<img width="1919" height="797" alt="Screenshot 2026-01-28 121048" src="https://github.com/user-attachments/assets/29f0ee4b-1af8-4e1f-b978-724c104433fd" />
+
+<img width="1919" height="812" alt="Screenshot 2026-01-28 121116" src="https://github.com/user-attachments/assets/ef57d6f8-dace-46a5-9dba-daf4e178c3e3" />
+
 
 ---
 
@@ -202,11 +226,21 @@ All subnets can communicate internally through:
 * Backend services protected
 * Only controlled entry points exposed
 
+
+<img width="1606" height="572" alt="Screenshot 2026-01-28 121440" src="https://github.com/user-attachments/assets/b563b692-fe00-4971-80af-272f6fcd9e5b" />
+
+<img width="1579" height="517" alt="Screenshot 2026-01-28 121455" src="https://github.com/user-attachments/assets/c7d8f194-8dd1-4630-b851-c92a25c30608" />
+
+<img width="1596" height="513" alt="Screenshot 2026-01-28 121507" src="https://github.com/user-attachments/assets/d48547bf-da89-4999-876f-64dd6eae2830" />
+
 ---
 
 ## 9. Task 7 – Validation & Testing
 
 ### Public Subnet Validation
+Create 2 public instances in public subnets
+
+<img width="1649" height="328" alt="Screenshot 2026-01-28 122114" src="https://github.com/user-attachments/assets/222f0038-20e5-4b4d-ae92-bc5549ac1ac1" />
 
 Instances in Admin and Edge subnets:
 
