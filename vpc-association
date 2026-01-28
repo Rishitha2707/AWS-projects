@@ -1,0 +1,339 @@
+# Production-Grade Cloud Networking Project
+
+## Enterprise VPC Design with Multi-Size Subnets & Controlled Internet Access
+
+---
+
+## 1. Project Overview
+
+### Project Title
+
+**Enterprise VPC Design with Multi-Size Subnets & Controlled Internet Access**
+
+### Objective
+
+The objective of this project is to design and implement a scalable, secure, and production-ready AWS VPC architecture that:
+
+* Supports multiple workloads with different IP capacity requirements
+* Implements structured subnet segmentation
+* Provides controlled internet access
+* Follows enterprise-grade CIDR planning best practices
+* Ensures long-term scalability and maintainability
+
+This network design acts as a shared foundation layer that can support future application growth without requiring redesign.
+
+---
+
+## 2. Business Scenario
+
+The organization is building a centralized cloud network platform to host:
+
+* Administrative and operations services
+* Public-facing web platforms
+* Application backend services
+* Internal tools and shared services
+* High-scale container and platform workloads
+
+The network must be designed once and remain expandable for multiple years of growth.
+
+---
+
+## 3. Task 1 – CIDR Planning & VPC Design
+
+### Requirement
+
+* Single VPC
+* Must support 6 differently sized subnets
+* Must allow future expansion
+* CIDR block must not be smaller than /16
+
+### Selected VPC CIDR
+
+**VPC CIDR: 10.0.0.0/16**
+
+### Reasoning
+
+* Provides 65,536 total IP addresses
+* Large enough for enterprise workloads
+* Industry standard private addressing range
+* Allows flexible subnet segmentation
+* Prevents early IP exhaustion
+
+---
+
+## 4. Task 2 – Subnet Design (Unequal Size Architecture)
+
+### Design Strategy
+
+The subnet design follows **VLSM (Variable Length Subnet Masking)** principles:
+
+* Largest subnet allocated first
+* No overlapping CIDR blocks
+* Proper network boundary alignment
+* Efficient IP utilization
+
+### Subnet Requirements
+
+| Subnet Name | Purpose                 | Required IPs | CIDR |
+| ----------- | ----------------------- | ------------ | ---- |
+| Shared      | Large Internal Services | ~8192        | /19  |
+| Platform    | Containers / Tools      | ~4096        | /20  |
+| App         | Application Tier        | ~2048        | /21  |
+| Web         | Web Tier                | ~1024        | /22  |
+| Edge        | Ingress / Load Balancer | ~512         | /23  |
+| Admin       | Bastion / Operations    | ~256         | /24  |
+
+### Final Subnet Allocation
+
+| Subnet Name | CIDR         | IP Range                |
+| ----------- | ------------ | ----------------------- |
+| Shared      | 10.0.0.0/19  | 10.0.0.0 – 10.0.31.255  |
+| Platform    | 10.0.32.0/20 | 10.0.32.0 – 10.0.47.255 |
+| App         | 10.0.48.0/21 | 10.0.48.0 – 10.0.55.255 |
+| Web         | 10.0.56.0/22 | 10.0.56.0 – 10.0.59.255 |
+| Edge        | 10.0.60.0/23 | 10.0.60.0 – 10.0.61.255 |
+| Admin       | 10.0.62.0/24 | 10.0.62.0 – 10.0.62.255 |
+
+### Design Validation
+
+* All subnets fit within 10.0.0.0/16
+* No CIDR overlap
+* Correct network boundary alignment
+* Capacity matches workload demand
+
+---
+
+## 5. Task 3 – Internet Gateway Implementation
+
+### Objective
+
+Provide controlled internet access to selected public-facing subnets.
+
+### Implementation Steps
+
+* Created one Internet Gateway (IGW)
+* Attached IGW to the VPC
+
+### Purpose
+
+The Internet Gateway provides:
+
+* Outbound internet access for public subnets
+* Inbound connectivity for internet-facing services
+* High availability and horizontal scaling by AWS default
+
+---
+
+## 6. Task 4 – Route Table Architecture
+
+### Design Approach
+
+Separate routing domains were created to isolate public and private workloads.
+
+### Route Tables Created
+
+| Route Table | Associated Subnets         | Routes               |
+| ----------- | -------------------------- | -------------------- |
+| Public-RT   | Admin, Edge                | 0.0.0.0/0 → IGW      |
+| Private-RT  | Web, App, Platform, Shared | Local VPC route only |
+
+### Design Principle
+
+* Public subnets require direct internet connectivity
+* Private subnets remain isolated from the public internet
+* Internal traffic is handled using the default local VPC route
+
+---
+
+## 7. Task 5 – Route Table Association
+
+### Explicit Associations
+
+| Subnet   | Route Table |
+| -------- | ----------- |
+| Admin    | Public-RT   |
+| Edge     | Public-RT   |
+| Web      | Private-RT  |
+| App      | Private-RT  |
+| Platform | Private-RT  |
+| Shared   | Private-RT  |
+
+### Best Practice Applied
+
+* Main route table was not used
+* All subnet associations were explicitly configured
+* Prevents accidental exposure of private workloads
+
+---
+
+## 8. Task 6 – Security-Driven Network Behavior
+
+### Internet Access Policy
+
+| Subnet Group               | Internet Access |
+| -------------------------- | --------------- |
+| Admin, Edge                | Allowed         |
+| Web, App, Platform, Shared | Blocked         |
+
+### Internal Communication
+
+All subnets can communicate internally through:
+
+* Default local VPC routing
+* Private IP networking
+
+### Security Outcome
+
+* Attack surface reduced
+* Backend services protected
+* Only controlled entry points exposed
+
+---
+
+## 9. Task 7 – Validation & Testing
+
+### Public Subnet Validation
+
+Instances in Admin and Edge subnets:
+
+* Successfully accessed the internet
+* Verified using outbound connectivity tests
+
+Reason:
+
+* Route table contains IGW route
+* IGW attached to VPC
+
+### Private Subnet Validation
+
+Instances in Web, App, Platform and Shared subnets:
+
+* Could not access the internet
+
+Reason:
+
+* No default route to IGW
+* Only local routing enabled
+
+### Internal Communication Test
+
+All subnets were able to:
+
+* Communicate with each other
+* Exchange traffic using private IPs
+
+Reason:
+
+* AWS automatically provides local VPC routing
+
+---
+
+## 10. Task 8 – Failure & Audit Scenarios
+
+### Scenario 1: IGW Detached
+
+Impact:
+
+* All internet connectivity stops
+* Public subnets become isolated
+* Internal traffic remains unaffected
+
+---
+
+### Scenario 2: Private Subnet Associated with Public Route Table
+
+Impact:
+
+* Private subnet becomes internet-accessible
+* Backend services exposed
+* Security risk introduced
+
+---
+
+### Scenario 3: Incorrect CIDR Boundary Allocation
+
+Example:
+
+Starting a /19 subnet at an incorrect IP such as 10.0.5.0
+
+Impact:
+
+* Breaks subnet alignment
+* Causes overlapping IP ranges
+* Results in AWS validation errors
+* Makes routing unpredictable
+
+---
+
+### Scenario 4: Future Growth Support
+
+This design supports scaling by:
+
+* Leaving unused IP space in VPC
+* Allowing new subnets to be added
+* Supporting additional Availability Zones
+* Enabling hybrid networking extensions
+
+---
+
+## 11. Architecture Overview
+
+### Logical Layout
+
+```
+Internet
+    |
+  IGW
+    |
+---------------------
+|    Public Layer    |
+| Admin     Edge     |
+---------------------
+        |
+-----------------------------
+|        Private Layer        |
+| Web | App | Platform | Shared |
+-----------------------------
+```
+
+---
+
+## 12. Traffic Flow Explanation
+
+### Public Traffic Flow
+
+Internet → IGW → Public Route Table → Admin / Edge Subnets
+
+---
+
+### Private Traffic Flow
+
+Private Subnets → Local VPC Routing → Internal Communication Only
+
+No path exists to the internet.
+
+---
+
+## 13. Project Outcomes
+
+This implementation achieved:
+
+* Enterprise-grade IP planning
+* Secure subnet isolation
+* Controlled internet access
+* Scalable network architecture
+* Production-ready design principles
+
+---
+
+## 14. Conclusion
+
+This project demonstrates professional-level AWS networking design by combining:
+
+* Correct CIDR planning
+* VLSM subnet allocation
+* Secure routing architecture
+* Internet access control
+* Real-world enterprise network principles
+
+The architecture is suitable for hosting multi-tier production applications and can scale with business growth without major redesign.
