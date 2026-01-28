@@ -59,6 +59,10 @@ The network must be designed once and remain expandable for multiple years of gr
 * Allows flexible subnet segmentation
 * Prevents early IP exhaustion
 
+<img width="1116" height="401" alt="Screenshot 2026-01-28 125144" src="https://github.com/user-attachments/assets/10170a36-be3e-4368-9f5e-aec7a936b062" />
+
+<img width="1670" height="816" alt="Screenshot 2026-01-28 125205" src="https://github.com/user-attachments/assets/031b6676-7f09-4f94-9481-898927ab5232" />
+
 ---
 
 ## 4. Task 2 – Subnet Design (Unequal Size Architecture)
